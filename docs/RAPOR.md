@@ -158,7 +158,7 @@ Geçersiz tutar gönderildiğinde sunucu kaydı reddeder ve ilgili alanın yanı
 
 Yönetici ödeme tutarı, ödeme tarihi ve not girerek tahsilatı kaydeder. Mobil görünümde alanlar tek sütunda düzenlenir. Bu ekran yöneticinin manuel tahsilat ekranıdır; sakinin kartla ödeme akışı 6.1 bölümünde açıklanmıştır.
 
-![390 piksel mobil görünümde yöneticinin tahsilat formu](screenshots/13-mobil-odeme-formu-viewport.png)
+![Yöneticinin tahsilat formu](screenshots/13-mobil-odeme-formu-viewport.png)
 
 ### 8.6 Yeni aidat tanımlama
 
@@ -201,8 +201,6 @@ Giriş ve kayıt işlemleri, daire yönetimi, aidat oluşturma, ödeme kaydı ve
 | Aynı ödeme formunu tekrar gönderme | İkinci ödeme kaydı oluşmaz. |
 | Aidatları filtreleme | Dönem ve ödeme durumuna göre tablo güncellenir. |
 | Ödeme geçmişi olan aidatı silme | Finansal geçmiş korunduğu için silme işlemi yapılmaz. |
-
-Mobil görünümde menü, tablolar ve form alanları da incelenmiştir. Gerekli alanlar boş bırakıldığında ve hatalı değer girildiğinde Türkçe uyarılar gösterilir.
 
 ## 11. Kurulum ve çalıştırma
 

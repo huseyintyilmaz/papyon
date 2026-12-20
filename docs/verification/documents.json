@@ -9,9 +9,9 @@
     },
     "RAPOR.pdf": {
       "pages": 17,
-      "text_characters": 18402,
+      "text_characters": 18217,
       "all_pages_rendered_and_visually_reviewed": true,
-      "sha256": "c00513ce8a1dbecbf04d57b3c30bcacd372a8015b7163426e7719505a2846c5e",
+      "sha256": "f7f14f2fedddc901cf1f6345a9d10de66830a0163395c405fbfd5e3d7157b5b8",
       "prepared_by": [
         {
           "name": "Hüseyin Yılmaz",
@@ -36,5 +36,5 @@
   },
   "local_html_links": "passed",
   "generated_models_and_schema_match_database_first_proof": true,
-  "notes": "Rapor 17 sayfadır ve 8 uygulama ekranı içerir. Kapaktaki GitHub bağlantısı tıklanabilir olarak doğrulandı; değişen kapak ve üçüncü sayfa render edilip görsel incelendi. Önceden incelenen diğer sayfaların içeriği korundu."
+  "notes": "Rapordaki piksel ölçüsü ve mobil kontrol açıklaması kaldırıldı. Değişen sayfalar render edilip görsel incelendi; kapaktaki GitHub bağlantısı ve 8 uygulama ekranı korundu."
 }
