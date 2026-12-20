@@ -198,6 +198,10 @@ def create_pdf(source, output, title, subtitle):
             if email:
                 story.append(Paragraph(inline('E-posta: ' + email, True), body))
             story.append(Spacer(1, 3*mm))
+    if metadata.get('GitHub deposu'):
+        story.extend([Spacer(1, 4*mm),
+                      Paragraph('GitHub deposu', ParagraphStyle('CoverRepository', parent=sub)),
+                      Paragraph(inline(metadata['GitHub deposu'], True), body)])
     story.append(PageBreak())
     toc = TableOfContents()
     toc.tableStyle = TableStyle([

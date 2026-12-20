@@ -9,9 +9,9 @@
     },
     "RAPOR.pdf": {
       "pages": 17,
-      "text_characters": 18291,
+      "text_characters": 18402,
       "all_pages_rendered_and_visually_reviewed": true,
-      "sha256": "89c00ef9c5983d4d7b51f84026af5d05b85334fd10edd9c7e9528816d69033fe",
+      "sha256": "c00513ce8a1dbecbf04d57b3c30bcacd372a8015b7163426e7719505a2846c5e",
       "prepared_by": [
         {
           "name": "Hüseyin Yılmaz",
@@ -29,11 +29,12 @@
         "project_purpose": true,
         "roles_and_permissions": true,
         "application_screenshot_count": 8,
-        "database_schema_diagram": true
+        "database_schema_diagram": true,
+        "github_link_on_cover": true
       }
     }
   },
   "local_html_links": "passed",
   "generated_models_and_schema_match_database_first_proof": true,
-  "notes": "Raporun 17 sayfası render edilip görsel incelendi. Öğrenci bilgileri, amaç, roller/yetkiler ve DB şeması korundu; 8 uygulama ekranı ve kullanım açıklamaları eklendi."
+  "notes": "Rapor 17 sayfadır ve 8 uygulama ekranı içerir. Kapaktaki GitHub bağlantısı tıklanabilir olarak doğrulandı; değişen kapak ve üçüncü sayfa render edilip görsel incelendi. Önceden incelenen diğer sayfaların içeriği korundu."
 }

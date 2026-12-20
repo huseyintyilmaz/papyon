@@ -14,6 +14,8 @@
 
 **Proje tarihi:** Aralık 2026
 
+**GitHub deposu:** [https://github.com/huseyintyilmaz/papyon](https://github.com/huseyintyilmaz/papyon)
+
 ## 1. Projenin amacı ve kapsamı
 
 Papyon, tek bir apartmanın daire, sakin, aidat, ödeme kaydı ve duyuru işlemlerini düzenlemek amacıyla geliştirilmiş bir web bilgi sistemidir. Yönetici apartman verilerini yönetirken sakinler yalnız atandıkları dairenin finansal bilgilerini ve ortak duyuruları görüntüler, aidatları için kartla ödeme yapabilir.
