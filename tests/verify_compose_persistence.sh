@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Yalnız bu kontrolün eklediği geçici daireyi temizler.
+# Yalnız bu kontrolün eklediği geçici duyuruyu temizler.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PAPYON_PERSIST_TITLE="Kalıcılık kontrolü $(date +%s)"

@@ -164,8 +164,8 @@ public class ChargesController(PapyonDbContext db) : PapyonController(db)
         }
         catch (Exception ex) when (IsDatabaseWriteError(ex))
         {
-            // PostgreSQL hatası transaction'ı aborted yapar; seçim sorgusundan önce geri alırız.
-            await tx.RollbackAsync();
+            // Dispose, açık işlemi geri alır; COMMIT sırasında zaten bitmiş işlemi tekrar geri almaz.
+            await tx.DisposeAsync();
             Db.ChangeTracker.Clear();
             ModelState.AddModelError("", "Bu daire ve döneme ait aidat var veya kayıt aynı anda değişti. Kontrol edip yeniden deneyin.");
             await Choices();
@@ -291,7 +291,7 @@ public class ChargesController(PapyonDbContext db) : PapyonController(db)
         }
         catch (Exception ex) when (IsDatabaseWriteError(ex))
         {
-            await tx.RollbackAsync();
+            await tx.DisposeAsync();
             Db.ChangeTracker.Clear();
             ModelState.AddModelError("", "Borç bilgisi aynı anda değişti. Aidat detayını kontrol edip tekrar deneyin.");
             return View(form);
@@ -376,7 +376,7 @@ public class ChargesController(PapyonDbContext db) : PapyonController(db)
         }
         catch (Exception ex) when (IsDatabaseWriteError(ex))
         {
-            await tx.RollbackAsync();
+            await tx.DisposeAsync();
             ModelState.AddModelError("", "Ödeme aynı anda güncellendi veya zaten kaydedildi. Aidat detayını kontrol edip tekrar deneyin.");
             return View(form);
         }
