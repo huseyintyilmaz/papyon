@@ -1,0 +1,82 @@
+@model ChargeDetailPage
+@{ ViewData["Title"] = "Aidat detayı"; }
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">AİDAT DETAYI</span>
+        <h1>Daire @Model.Charge.ApartmentNumber · @Model.Charge.Period.ToString("MMMM yyyy")</h1>
+        <p class="text-muted">@Model.Charge.Description</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary">Listeye dön</a>
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card p-4">
+            <span>Aidat</span>
+            <strong class="h3">@Model.Charge.Amount.ToString("C2")</strong>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4">
+            <span>Ödenen</span>
+            <strong class="h3 text-success">@Model.Charge.Paid.ToString("C2")</strong>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4">
+            <span>Kalan</span>
+            <strong class="h3">@Model.Charge.Balance.ToString("C2")</strong>
+        </div>
+    </div>
+</div>
+<p>
+    Son ödeme tarihi:
+    <strong>@Model.Charge.DueDate.ToString("dd.MM.yyyy")</strong>
+    · @Model.Charge.Status
+</p>
+@if (User.IsInRole("Manager"))
+{
+<div class="d-flex gap-2 mb-4 detail-actions">
+    @if (Model.Charge.Balance > 0) {
+    <a asp-action="Pay" asp-route-id="@Model.Charge.Id" class="btn btn-primary">Ödeme kaydet</a>
+    } @if (Model.Payments.Count == 0) {
+    <a asp-action="Edit" asp-route-id="@Model.Charge.Id" class="btn btn-outline-primary">Aidatı düzenle</a>
+    <form asp-action="Delete" asp-route-id="@Model.Charge.Id" method="post" class="confirm-delete">
+        <button class="btn btn-outline-danger">Aidatı sil</button>
+    </form>
+    }
+</div>
+}
+else if (User.IsInRole("Resident") && Model.Charge.Balance > 0)
+{
+<div class="mb-4">
+    <a asp-action="Checkout" asp-route-id="@Model.Charge.Id" class="btn btn-primary">Ödeme yap</a>
+</div>
+}
+<h2 class="h4">Ödeme geçmişi</h2>
+<div class="card table-responsive">
+    <table class="table mb-0">
+        <thead>
+            <tr>
+                <th scope="col">Tarih</th>
+                <th scope="col">Tutar</th>
+                <th scope="col">Not</th>
+                <th scope="col">Kaydeden</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Payments) {
+            <tr>
+                <td>@item.PaidOn.ToString("dd.MM.yyyy")</td>
+                <td>@item.Amount.ToString("C2")</td>
+                <td>@item.Note</td>
+                <td>@item.RecordedBy.FullName</td>
+            </tr>
+            } @if (Model.Payments.Count == 0) {
+            <tr>
+                <td colspan="4" class="empty-state">Henüz ödeme kaydedilmedi.</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<p class="form-text">Ödeme kayıtları geçmişin korunması için bu uygulamada değiştirilemez veya silinemez.</p>

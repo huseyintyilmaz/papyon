@@ -1,0 +1,147 @@
+@{
+var signedIn = User.Identity?.IsAuthenticated == true;
+var manager = User.IsInRole("Manager");
+var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+var fullName = User.Identity?.Name ?? "";
+var initials = string.Concat(fullName.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(part => part[0]));
+}
+<!DOCTYPE html>
+<html lang="tr">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#6251cd" />
+        <title>@ViewData["Title"] · Papyon</title>
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="~/lib/flatpickr/flatpickr.min.css" />
+        <link rel="stylesheet" href="~/lib/flatpickr/plugins/monthSelect/style.css" />
+        <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    </head>
+    <body class="@(signedIn ? "app-page" : "account-page")">
+        <a class="skip-link" href="#main">İçeriğe geç</a>
+        @if (signedIn)
+        {
+        <aside class="app-sidebar" id="app-sidebar" aria-label="Ana menü">
+            <a class="papyon-brand" asp-controller="Home" asp-action="Index">
+                <svg class="brand-mark" viewBox="0 0 42 28" aria-hidden="true">
+                    <path d="M2 3 18 10V18L2 25Q0 14 2 3M40 3 24 10V18L40 25Q42 14 40 3M19 9H23V19H19Z" fill="currentColor" />
+                </svg>
+                <span>
+                    papyon
+                    <small>PROJE APARTMAN YÖNETİMİ</small>
+                </span>
+            </a>
+            <div class="workspace-label">
+                <span class="workspace-icon" aria-hidden="true">▥</span>
+                <div>
+                    <strong>Apartman yönetimi</strong>
+                    <small>@(manager ? "Yönetici çalışma alanı" : "Sakin çalışma alanı")</small>
+                </div>
+            </div>
+            <span class="menu-caption">ÇALIŞMA ALANI</span>
+            <nav class="side-navigation">
+                <a class="@(controller == "Home" ? "active" : "")" aria-current="@(controller == "Home" ? "page" : null)" asp-controller="Home" asp-action="Index">
+                    <span aria-hidden="true">▦</span>
+                    Genel bakış
+                </a>
+                <a class="@(controller == "Charges" ? "active" : "")" aria-current="@(controller == "Charges" ? "page" : null)" asp-controller="Charges" asp-action="Index">
+                    <span aria-hidden="true">₺</span>
+                    Aidatlar
+                </a>
+                @if (manager)
+                {
+                <a class="@(controller == "Apartments" ? "active" : "")" aria-current="@(controller == "Apartments" ? "page" : null)" asp-controller="Apartments" asp-action="Index">
+                    <span aria-hidden="true">▥</span>
+                    Daireler
+                </a>
+                <a class="@(controller == "Residents" ? "active" : "")" aria-current="@(controller == "Residents" ? "page" : null)" asp-controller="Residents" asp-action="Index">
+                    <span aria-hidden="true">♧</span>
+                    Sakinler
+                </a>
+                }
+                <a class="@(controller == "Announcements" ? "active" : "")" aria-current="@(controller == "Announcements" ? "page" : null)" asp-controller="Announcements" asp-action="Index">
+                    <span aria-hidden="true">▤</span>
+                    Duyurular
+                </a>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="sidebar-note">
+                    <strong>Her şey bir arada.</strong>
+                    <p>
+                        Aidatlar, ödemeler ve duyurular.
+                        <br />
+                        Birlikte daha düzenli.
+                    </p>
+                </div>
+                <div class="profile-block">
+                    <span class="avatar" aria-hidden="true">@initials</span>
+                    <div>
+                        <strong>@fullName</strong>
+                        <small>@(manager ? "Apartman yöneticisi" : "Apartman sakini")</small>
+                    </div>
+                </div>
+                <form asp-controller="Account" asp-action="Logout" method="post">
+                    <button class="btn btn-outline-secondary w-100">Çıkış yap</button>
+                </form>
+            </div>
+        </aside>
+        <div class="sidebar-overlay" aria-hidden="true">
+        </div>
+        }
+        <div class="app-workspace">
+            <header class="app-topbar">
+                @if (signedIn)
+                {
+                <button class="mobile-menu-button" type="button" aria-label="Menüyü aç" aria-controls="app-sidebar" aria-expanded="false">
+                    <span aria-hidden="true">☰</span>
+                </button>
+                <div class="breadcrumb-label">
+                    <span>Papyon</span>
+                    <span aria-hidden="true">/</span>
+                    <strong>@ViewData["Title"]</strong>
+                </div>
+                <span class="current-date">@DateTime.Today.ToString("d MMMM yyyy, dddd")</span>
+                }
+                else
+                {
+                <a class="papyon-brand" asp-controller="Home" asp-action="Index">
+                    <svg class="brand-mark" viewBox="0 0 42 28" aria-hidden="true">
+                        <path d="M2 3 18 10V18L2 25Q0 14 2 3M40 3 24 10V18L40 25Q42 14 40 3M19 9H23V19H19Z" fill="currentColor" />
+                    </svg>
+                    <span>
+                        papyon
+                        <small>PROJE APARTMAN YÖNETİMİ</small>
+                    </span>
+                </a>
+                <nav class="account-navigation" aria-label="Hesap">
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-outline-primary">Giriş yap</a>
+                    <a asp-controller="Account" asp-action="Register" class="btn btn-primary">Kayıt ol</a>
+                </nav>
+                }
+            </header>
+            <main id="main" class="app-main" tabindex="-1">
+                @if (TempData["Success"] is string success) {
+                <div class="alert alert-success" role="status">@success</div>
+                }
+                @if (TempData["Error"] is string error) {
+                <div class="alert alert-danger" role="alert">@error</div>
+                }
+                @RenderBody()
+            </main>
+            <footer class="app-footer">
+                <span>© 2026 Papyon · Proje Apartman Yönetimi</span>
+                <span>Birlikte, daha düzenli.</span>
+            </footer>
+        </div>
+        <script src="~/lib/jquery/dist/jquery.min.js">
+        </script>
+        <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js">
+        </script>
+        <script src="~/lib/flatpickr/flatpickr.min.js"></script>
+        <script src="~/lib/flatpickr/l10n/tr.js"></script>
+        <script src="~/lib/flatpickr/plugins/monthSelect/index.js"></script>
+        <script src="~/js/site.js" asp-append-version="true">
+        </script>
+        @await RenderSectionAsync("Scripts", required: false)
+    </body>
+</html>

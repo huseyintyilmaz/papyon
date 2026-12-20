@@ -1,0 +1,16 @@
+.local/
+.idea/
+.env
+.env.*
+!.env.example
+AkilliOtopark/
+docs/design/
+**/bin/
+**/obj/
+**/appsettings.Local.json
+.DS_Store
+test-results/
+output/
+**/__pycache__/
+*.pyc
+**/bin\\Debug/

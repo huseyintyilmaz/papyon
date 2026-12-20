@@ -1,0 +1,19 @@
+{
+  "command": "bash scripts/scaffold.sh",
+  "connection": "Name=ConnectionStrings:Papyon (değer env üzerinden, loglanmaz)",
+  "provider_package": "Npgsql.EntityFrameworkCore.PostgreSQL 10.0.3",
+  "ef_core_runtime_and_design_package": "10.0.4",
+  "dotnet_ef_tool": "10.0.4",
+  "exit_code": 0,
+  "identical_before_after": true,
+  "generated_files_sha256": {
+    "src/Papyon/Data/PapyonDbContext.cs": "5033543882783b29a9a444e108cadc5a40d3fd4a035ab6ed2d7a6d5c9b90bc8b",
+    "src/Papyon/Models/Announcement.cs": "14813a4a6651b82ac363eb9cad56ca745bba1b5048c862cc11cd8378d161dd77",
+    "src/Papyon/Models/Apartment.cs": "5bc95b6244f3a8ff3c6b2bec003af3e7513dae5487c3fa556eac0bc075c3084e",
+    "src/Papyon/Models/AppUser.cs": "1136d0a769ba46a549bb24e2f9a8c2dee2aa12a44e1f432be4f4f69efd93cd1d",
+    "src/Papyon/Models/Charge.cs": "55e6ba53e1f1da7ec0667ebb7584afdbc0b464995c1f253479ca517d64501297",
+    "src/Papyon/Models/Payment.cs": "503cec9fe8592b146f4170dea7443fc000366165fe247a2d162725e89fd9ef54"
+  },
+  "schema_sha256": "f9a252348d7357cef5741a5f3d36b45b034214a09003fedfc4596c230ddf737b",
+  "output": "Tool 'dotnet-ef' (version '10.0.4') was restored. Available commands: dotnet-ef\n\nRestore was successful.\nBuild started...\nBuild succeeded."
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Papyon · Buradan başla</title>
+  <style>
+    :root{--ink:#202337;--muted:#5b6176;--accent:#6351ce;--line:#dddfea;--paper:#fff;--bg:#f5f5fb}
+    *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.7 system-ui,sans-serif}
+    a{color:var(--accent);text-underline-offset:4px}a:focus-visible{outline:3px solid #e7b14a;outline-offset:5px}
+    header,main,footer{max-width:1100px;margin:auto;padding:32px 28px}header{padding-top:55px}
+    .brand{color:var(--accent);font-weight:850;font-size:24px;letter-spacing:2px}.eyebrow{color:var(--muted);font-size:15px}
+    h1{font-size:clamp(32px,5vw,52px);line-height:1.15;letter-spacing:-1.5px;margin:18px 0}h2{font-size:25px;line-height:1.3;margin:0 0 15px}h3{font-size:19px;margin:0 0 12px}
+    .lead{font-size:20px;max-width:780px;color:var(--muted)}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0}
+    .button{display:inline-block;text-decoration:none;padding:12px 20px;border:1px solid var(--line);border-radius:9px;background:white;font-weight:650}.primary{background:var(--accent);color:white;border-color:var(--accent)}
+    section{margin-bottom:30px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:28px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.step{color:var(--accent);font-size:15px;font-weight:750;margin:0 0 7px}
+    p{margin:10px 0}pre{padding:18px;border-radius:10px;background:#21283c;color:#f5f5ff;overflow:auto;font:14px/1.8 ui-monospace,monospace}code{font-family:ui-monospace,monospace;font-size:.9em;overflow-wrap:anywhere}.note{color:var(--muted);font-size:15px}.flow{font-size:20px;background:#eeebff;border-left:4px solid var(--accent);padding:20px;border-radius:8px}
+    table{width:100%;min-width:650px;border-collapse:collapse;font-size:16px}th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}.table-wrap{overflow:auto}th{color:var(--muted);font-size:14px}
+    ul,ol{padding-left:24px}li{margin:8px 0}footer{color:var(--muted);font-size:14px;padding-top:0}.wide{grid-column:1/-1}
+    @media(max-width:700px){header,main,footer{padding:24px 18px}.grid{grid-template-columns:1fr}.panel{padding:22px}.lead{font-size:18px}.actions{flex-direction:column}.button{text-align:center}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">PAPYON</div>
+  <div class="eyebrow">Proje Apartman Yönetimi · Öğrenme ve sunum paketi</div>
+  <h1>Projeyi aç.<br>Mantığını öğren. Rahatça anlat.</h1>
+  <p class="lead">.NET'e yeni başlıyorsan bu sırayı izle. Her teknolojiyi Papyon'daki gerçek ekranı, dosyası ve veritabanı işlemiyle birlikte öğren.</p>
+  <div class="actions">
+    <a class="button primary" href="PAPYON_REHBERI.html">Ayrıntılı rehberi oku</a>
+    <a class="button" href="PAPYON_REHBERI.pdf">Rehber PDF'ini aç</a>
+    <a class="button" href="http://localhost:5080">Uygulamayı aç</a>
+  </div>
+  <p class="note">Uygulama bağlantısı, aşağıdaki başlatma komutu çalışırken açılır. Bu dokümantasyon sayfasını internet bağlantısı olmadan okuyabilirsin.</p>
+</header>
+<main>
+  <section class="panel">
+    <p class="step">ÖNCE ÇALIŞTIR</p>
+    <h2>İlk kurulum ve günlük kullanım</h2>
+    <p>Terminal'i aç. .NET 10 SDK ve PostgreSQL araçları kurulu olmalı. Bu bilgisayarda proje hazırlanırken yerel geliştirme ortamı kurulmuştur. Başka bir bilgisayara taşırsan önce <a href="../README.md">README'deki kurulum açıklamalarını</a> izle.</p>
+    <pre><code>cd /Users/hyilmaz/Documents/ChatGPT/Papyon
+bash scripts/setup.sh
+bash scripts/start.sh</code></pre>
+    <p><code>setup.sh</code> ilk kurulumu hazırlar; günlük kullanımda <code>start.sh</code> yeterlidir. Uygulama <a href="http://localhost:5080">localhost:5080</a> adresinde açılır.</p>
+    <p class="note">Uygulamayı durdurmak için çalıştığı Terminal'de Control+C kullan. Yalnız Papyon'un yerel veritabanını durdurmak için başka bir Terminal'de <code>bash scripts/stop-db.sh</code> çalıştır.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Demo hesabı</th><th>E-posta</th><th>Görevi</th></tr></thead>
+      <tbody>
+        <tr><td>Yönetici</td><td><code>yonetici@papyon.test</code></td><td>Daire, aidat, ödeme ve duyuru yönetimi</td></tr>
+        <tr><td>Sakin</td><td><code>sakin@papyon.test</code></td><td>Kendi dairesinin aidatlarını görme ve kartla ödeme</td></tr>
+        <tr><td>Diğer sakin</td><td><code>diger@papyon.test</code></td><td>İkinci daireyle erişim sınırını deneme</td></tr>
+      </tbody>
+    </table></div>
+    <p>Bu yerel demo hesaplarının örnek parolası: <code>Papyon123!</code></p>
+  </section>
+
+  <section class="grid" aria-label="Öğrenme sırası">
+    <div class="panel">
+      <p class="step">SONRA MANTIĞI ÖĞREN</p>
+      <h2>Bir ekranı uçtan uca takip et</h2>
+      <p>Yönetici olarak aidat listesini aç, ay filtresini değiştir ve bir aidata ödeme ekle. Sonra rehberde aynı işlemin dosyalarını oku.</p>
+      <ol>
+        <li><strong>View:</strong> Kullanıcı ne görüyor, hangi formu dolduruyor?</li>
+        <li><strong>Controller:</strong> İstek nerede karşılanıyor, yetki nasıl denetleniyor?</li>
+        <li><strong>DbContext:</strong> Veri nereden okunuyor ve nasıl kaydediliyor?</li>
+        <li><strong>PostgreSQL:</strong> Hangi tablo ve ilişkiler kullanılıyor?</li>
+      </ol>
+      <p><a href="assets/mvc-ajax-akisi.png">MVC ve AJAX akış çizimini aç</a></p>
+      <p><a href="assets/veritabani-iliskileri.png">Veritabanı ilişkilerini aç</a></p>
+    </div>
+    <div class="panel">
+      <p class="step">TEKNOLOJİLERİ YERİNE OTURT</p>
+      <h2>Her parçanın tek bir işi var</h2>
+      <ul>
+        <li><strong>ASP.NET Core MVC:</strong> Sunucuda istekleri ve sayfaları yönetir.</li>
+        <li><strong>EF Core:</strong> C# koduyla veritabanı arasında veri erişimini sağlar.</li>
+        <li><strong>Razor:</strong> Veriden HTML sayfası üretir.</li>
+        <li><strong>Bootstrap:</strong> Form, buton ve responsive düzen için hazır CSS bileşenleri sağlar.</li>
+        <li><strong>jQuery:</strong> JavaScript ile olay ve HTML elemanı işlemlerini kolaylaştırır.</li>
+        <li><strong>AJAX:</strong> Sayfanın tamamını yenilemeden sunucuya istek gönderir.</li>
+      </ul>
+    </div>
+    <div class="panel wide">
+      <p class="step">SON OLARAK DEMOYU PROVA ET</p>
+      <h2>Ezberlemek yerine yaptığı işlemi anlat</h2>
+      <p class="flow">“Bu filtreyi değiştirdiğimde jQuery bir AJAX isteği gönderiyor. Controller yetkimi kontrol edip veriyi sorguluyor. Razor yalnız tablo HTML'ini hazırlıyor. jQuery bu HTML'i ekrandaki tablo bölümüne yerleştiriyor.”</p>
+      <p>Ayrıntılı rehberde dosya haritası, CRUD işlemleri, Database First kanıtı, güvenlik açıklamaları, sunum sırası, soru-cevap ve terimler sözlüğü bulunur.</p>
+      <div class="actions">
+        <a class="button primary" href="PAPYON_REHBERI.html">Kod açıklamaları ve demo rehberi</a>
+        <a class="button" href="RAPOR.pdf">Ödev raporunu aç</a>
+        <a class="button" href="RAPOR.html">Raporu tarayıcıda oku</a>
+      </div>
+      <p class="note">Raporu teslim etmeden önce öğrenci bilgilerini tamamla. Kaynak rapor <code>docs/RAPOR.md</code> dosyasıdır; PDF üretim aracı <code>tools/generate-handbook.py</code>. Rapor paketi öğrenci numarana göre yeniden adlandırılmalıdır.</p>
+    </div>
+  </section>
+</main>
+<footer>Papyon · BLM5227 Web Programlama · 2 Aralık 2026</footer>
+</body>
+</html>

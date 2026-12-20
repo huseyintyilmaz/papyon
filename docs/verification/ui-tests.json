@@ -1,0 +1,154 @@
+{
+  "target": "http://localhost:5080",
+  "date": "2026-12-02",
+  "tool": "Playwright + installed Google Chrome",
+  "browserLocale": "en-US",
+  "desktop": "1440x1000",
+  "mobile": "390x844",
+  "scope": "Real MVC application, real PostgreSQL, browser UI; separate from backend/Postman checks",
+  "results": [
+    {
+      "test": "Giriş ekranı masaüstünde yerel dosyalarla açılır",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "test": "Boş alan için Türkçe tarayıcı doğrulaması görünür",
+      "status": "passed",
+      "detail": "Bu alanı doldurun."
+    },
+    {
+      "test": "Hatalı giriş Türkçe genel hata gösterir",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "test": "Yönetici girişinde gerçek toplamlar ve yönetici menüsü görünür",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "test": "Klavye odağı görünür ve içeriğe geç bağlantısı çalışır",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "test": "Gerçek AJAX filtresi partial yanıtıyla yalnız tabloyu yeniler",
+      "status": "passed",
+      "detail": {
+        "status": 200,
+        "requestType": "xhr",
+        "rows": "8"
+      }
+    },
+    {
+      "test": "Kayıtsız dönem AJAX boş sonuç mesajını gösterir",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "test": "AJAX ağ hatası eski tabloyu korur ve yeniden denemeye izin verir",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "test": "Hızlı filtrede eski yanıt yenisini ezmez",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "test": "Daire ekleme ve düzenleme Türkçe formla tamamlanır",
+      "status": "passed",
+      "detail": {
+        "apartmentId": 17
+      }
+    },
+    {
+      "test": "Virgüllü tutar 1250,50 tarayıcıdan veritabanına doğru kaydedilir",
+      "status": "passed",
+      "detail": {
+        "chargeId": 19,
+        "amount": "1250,50"
+      }
+    },
+    {
+      "test": "Hatalı para biçimi Türkçe alan mesajı ve erişilebilir bağ üretir",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "test": "Bakiye aşan ödeme sunucuda reddedilir ve formda görünür",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "test": "Kısmi ödeme 500,25 kaydedilir ve bakiye 750,25 olur",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "test": "Kalan ödeme tamamlandığında borç sıfırlanır",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "test": "Duyuru oluşturma/düzenleme/silme arayüzü ve silme onayı çalışır",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "test": "Mobil dashboard ve menü 390px genişlikte kullanılabilir",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "test": "Mobil tablo sayfa yerine kendi içinde yatay kayar",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "test": "Çıkış ve mobil giriş sayfası doğru çalışır",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "test": "Yeni sakin kaydı ve atanmamış daire görünümü çalışır",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "test": "Sakin yalnız kendi dairesini görür, yönetici ve başka aidat URLsi engellenir",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "test": "AJAX oturumu bitince giriş sayfasını tabloya gömmez",
+      "status": "passed",
+      "detail": {
+        "status": 401,
+        "previousTablePreserved": true
+      }
+    },
+    {
+      "test": "Tüm sayfalarda çalışma zamanı JS hatası ve dış ağ bağımlılığı yok",
+      "status": "passed",
+      "detail": {
+        "javascriptErrors": [],
+        "externalRequests": []
+      }
+    },
+    {
+      "test": "Yalnız benzersiz UI test kayıtları temizlendi",
+      "status": "passed",
+      "detail": {
+        "flatNumber": "UI-mx6hay97",
+        "testEmail": "ui-mx6hay97@papyon.test"
+      }
+    }
+  ],
+  "totals": {
+    "passed": 24,
+    "failed": 0,
+    "notRun": 0
+  }
+}

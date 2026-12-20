@@ -1,0 +1,108 @@
+{
+  "target": "http://localhost:5080",
+  "date": "2026-12-04",
+  "results": [
+    {
+      "test": "Anonim ödeme ekranı girişe yönlenir",
+      "passed": true
+    },
+    {
+      "test": "Yöneticiye sakin kart ekranı açılmaz",
+      "passed": true
+    },
+    {
+      "test": "Sakinin ödeme ekranı açılır; kart alanları sunucu formuna alınmaz",
+      "passed": true
+    },
+    {
+      "test": "Ekran metninde demo/simülasyon etiketi bulunmaz",
+      "passed": true
+    },
+    {
+      "test": "Başka dairenin ödeme ekranı bulunamaz",
+      "passed": true
+    },
+    {
+      "test": "Başka daireye POST da engellenir",
+      "passed": true
+    },
+    {
+      "test": "CSRF token olmadan ödeme reddedilir",
+      "passed": true
+    },
+    {
+      "test": "Geçersiz/fazla ödeme reddedilir: 0",
+      "passed": true
+    },
+    {
+      "test": "Geçersiz/fazla ödeme reddedilir: -1",
+      "passed": true
+    },
+    {
+      "test": "Geçersiz/fazla ödeme reddedilir: 1250.50",
+      "passed": true
+    },
+    {
+      "test": "Geçersiz/fazla ödeme reddedilir: 1300,00",
+      "passed": true
+    },
+    {
+      "test": "Eksik işlem kimliği reddedilir",
+      "passed": true
+    },
+    {
+      "test": "Reddedilen ödemeler DB'ye yazılmaz",
+      "passed": true
+    },
+    {
+      "test": "200,50 kısmi ödeme kabul edilir",
+      "passed": true
+    },
+    {
+      "test": "DB ödeme tutarını/sakini/sunucu tarihini kaydeder",
+      "passed": true
+    },
+    {
+      "test": "1250,50 borçtan 200,50 düşülünce 1050,00 kalır",
+      "passed": true
+    },
+    {
+      "test": "Ana sayfa güncel borcu ve ödemeyi gösterir",
+      "passed": true
+    },
+    {
+      "test": "Aynı işlem ikinci kez ödeme oluşturmaz",
+      "passed": true
+    },
+    {
+      "test": "Başkasının işlem kimliği başka aidatta kullanılamaz",
+      "passed": true
+    },
+    {
+      "test": "Eşzamanlı ödemeler borcu aşmaz",
+      "passed": true
+    },
+    {
+      "test": "Kalan 300,00 ödeme tamamlanır",
+      "passed": true
+    },
+    {
+      "test": "Borç sıfırlanınca da tekrar POST çift kayıt oluşturmaz",
+      "passed": true
+    },
+    {
+      "test": "Borcu biten aidat yeniden ödeme ekranı açmaz",
+      "passed": true
+    },
+    {
+      "test": "Liste ödendi durumuna geçer ve ödeme düğmesini kaldırır",
+      "passed": true
+    },
+    {
+      "test": "Ana borç sıfır; tahsilat1250,50 olarak güncellenir",
+      "passed": true
+    }
+  ],
+  "passed": 25,
+  "total": 25
+}

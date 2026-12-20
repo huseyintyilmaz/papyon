@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-04",
+  "acceptLanguage": "en-US",
+  "results": [
+    {
+      "test": "Kat hatası Türkçe: 'abc'",
+      "passed": true
+    },
+    {
+      "test": "Kat hatası Türkçe: ''",
+      "passed": true
+    },
+    {
+      "test": "Daire seçilmediğinde altyapı hatası Türkçe",
+      "passed": true
+    },
+    {
+      "test": "Hatalı tarih dönüştürme mesajı Türkçe",
+      "passed": true
+    },
+    {
+      "test": "Hatalı dönem mesajı Türkçe",
+      "passed": true
+    },
+    {
+      "test": "Eksik sakin adı varsayılan İngilizce mesaj üretmiyor",
+      "passed": true
+    },
+    {
+      "test": "Kart alanı Güvenlik kodu olarak Türkçe",
+      "passed": true
+    },
+    {
+      "test": "Belge dili Türkçe ve İngilizce takvim verisi kullanılmıyor",
+      "passed": true
+    }
+  ],
+  "passed": 8,
+  "total": 8,
+  "browserChecks": [
+    {
+      "test": "Boş kart sahibi alanı",
+      "observed": "Bu alanı doldurun."
+    },
+    {
+      "test": "Hatalı kart güvenlik kodu",
+      "observed": "Güvenlik kodu 3 veya 4 rakamdan oluşmalı."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "command": "$HOME/.dotnet/dotnet restore Papyon.slnx && $HOME/.dotnet/dotnet build Papyon.slnx --no-restore",
+  "sdk": "10.0.404",
+  "target_framework": "net10.0",
+  "restore_exit_code": 0,
+  "build_exit_code": 0,
+  "warnings": 0,
+  "errors": 0,
+  "note": "Son UI ve okunabilir kaynak biçiminden sonra; eski yalnızca üretilmiş bin/obj ve literal bin\\Debug çıktısı temizlenerek doğrulandı."
+}

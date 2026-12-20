@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-04",
+  "pdfs": {
+    "PAPYON_REHBERI.pdf": {
+      "pages": 23,
+      "text_characters": 50873,
+      "all_pages_rendered_and_visually_reviewed": true,
+      "sha256": "3ebb17176a199ec91436ecd652b082258fffb84d7b35d3882620e84051977e72"
+    },
+    "RAPOR.pdf": {
+      "pages": 17,
+      "text_characters": 18157,
+      "all_pages_rendered_and_visually_reviewed": true,
+      "sha256": "e94b74069707d6bbe5a69de7f367d9e44b74dec2e4134e0e0f5cb36a9dcf1d95",
+      "prepared_by": [
+        {
+          "name": "Hüseyin Yılmaz",
+          "student_number": "25574829",
+          "email": "huseyin.yilmaz1@std.yildiz.edu.tr"
+        },
+        {
+          "name": "Burak Torunlu",
+          "student_number": "25574774",
+          "email": "burak.torunlu@std.yildiz.edu.tr"
+        }
+      ],
+      "requested_report_contents": {
+        "student_names_numbers_and_emails": true,
+        "project_purpose": true,
+        "roles_and_permissions": true,
+        "application_screenshot_count": 8,
+        "database_schema_diagram": true
+      }
+    }
+  },
+  "local_html_links": "passed",
+  "generated_models_and_schema_match_database_first_proof": true,
+  "notes": "Raporun 17 sayfası render edilip görsel incelendi. Öğrenci bilgileri, amaç, roller/yetkiler ve DB şeması korundu; 8 uygulama ekranı ve kullanım açıklamaları eklendi."
+}

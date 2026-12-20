@@ -1,0 +1,42 @@
+@model RegisterForm
+@{ ViewData["Title"] = "Kayıt ol"; }
+<div class="card form-card mx-auto p-4">
+    <span class="eyebrow">BİRLİKTE DAHA DÜZENLİ</span>
+    <h1 class="h3">Sakin hesabı oluşturun</h1>
+    <p class="text-muted">Kaydınızdan sonra yönetici hesabınızı dairenizle eşleştirir.</p>
+    <form method="post" asp-action="Register">
+        <div asp-validation-summary="All" class="text-danger" role="alert">
+        </div>
+        <div class="mb-3">
+            <label asp-for="FullName" class="form-label">
+            </label>
+            <input asp-for="FullName" class="form-control" autocomplete="name" required maxlength="120" />
+            <span asp-validation-for="FullName" class="field-validation-error">
+            </span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label">
+            </label>
+            <input asp-for="Email" class="form-control" autocomplete="email" required maxlength="200" />
+            <span asp-validation-for="Email" class="field-validation-error">
+            </span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label">
+            </label>
+            <input asp-for="Password" class="form-control" autocomplete="new-password" minlength="10" required />
+            <span asp-validation-for="Password" class="field-validation-error">
+            </span>
+            <div class="form-text">En az bir harf ve bir rakam kullanın.</div>
+        </div>
+        <div class="mb-4">
+            <label asp-for="ConfirmPassword" class="form-label">
+            </label>
+            <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" required />
+            <span asp-validation-for="ConfirmPassword" class="field-validation-error">
+            </span>
+        </div>
+        <button class="btn btn-primary">Hesabımı oluştur</button>
+        <a asp-action="Login" class="btn btn-link">Girişe dön</a>
+    </form>
+</div>

@@ -1,0 +1,9 @@
+**
+!global.json
+!src/
+!src/Papyon/
+!src/Papyon/**
+src/Papyon/bin/
+src/Papyon/obj/
+src/Papyon/appsettings.Local.json
+src/Papyon/.env*

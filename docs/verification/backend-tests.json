@@ -1,0 +1,229 @@
+{
+  "target": "http://localhost:5080",
+  "database": "isolated Papyon PostgreSQL:55432",
+  "date": "2026-12-04",
+  "results": [
+    {
+      "test": "Anonim kullanıcı dashboard yerine login'e yönlenir",
+      "passed": true
+    },
+    {
+      "test": "Eksik CSRF ile login POST reddedilir",
+      "passed": true
+    },
+    {
+      "test": "Hatalı parola oturum açmaz",
+      "passed": true
+    },
+    {
+      "test": "Yönetici ekranı açılır: /",
+      "passed": true
+    },
+    {
+      "test": "Yönetici ekranı açılır: /Apartments",
+      "passed": true
+    },
+    {
+      "test": "Yönetici ekranı açılır: /Residents",
+      "passed": true
+    },
+    {
+      "test": "Yönetici ekranı açılır: /Charges",
+      "passed": true
+    },
+    {
+      "test": "Yönetici ekranı açılır: /Announcements",
+      "passed": true
+    },
+    {
+      "test": "Sakin yönetici ekranına doğrudan URL ile erişemez",
+      "passed": true
+    },
+    {
+      "test": "Yetkisiz sayfası HTTP403 döner",
+      "passed": true
+    },
+    {
+      "test": "Silme GET ile çalışmaz",
+      "passed": true
+    },
+    {
+      "test": "Token'sız yönetici POST reddedilir",
+      "passed": true
+    },
+    {
+      "test": "Register başarılı ve normal login'e yönlenir",
+      "passed": true
+    },
+    {
+      "test": "Role/apartment injection dikkate alınmaz ve e-posta normalize olur",
+      "passed": true
+    },
+    {
+      "test": "Parola düz metin saklanmaz",
+      "passed": true
+    },
+    {
+      "test": "Atanmamış sakin finansal kayıt göremez",
+      "passed": true
+    },
+    {
+      "test": "Daire oluşturma",
+      "passed": true
+    },
+    {
+      "test": "Daire güncelleme",
+      "passed": true
+    },
+    {
+      "test": "Yinelenen daire validasyonla reddedilir",
+      "passed": true
+    },
+    {
+      "test": "Sakin daireye atanır",
+      "passed": true
+    },
+    {
+      "test": "Virgüllü tutarla aidat oluşturulur",
+      "passed": true
+    },
+    {
+      "test": "TR para DB'de doğru ondalık değere dönüşür",
+      "passed": true
+    },
+    {
+      "test": "Yinelenen daire/dönem HTTP500 yerine form hatası döner",
+      "passed": true
+    },
+    {
+      "test": "Geçersiz para reddedilir: 0",
+      "passed": true
+    },
+    {
+      "test": "Geçersiz para reddedilir: -1",
+      "passed": true
+    },
+    {
+      "test": "Geçersiz para reddedilir: 0.50",
+      "passed": true
+    },
+    {
+      "test": "Geçersiz para reddedilir: 1.234,56",
+      "passed": true
+    },
+    {
+      "test": "0,50 minimumun üstünde kabul edilir",
+      "passed": true
+    },
+    {
+      "test": "Aidat güncelleme",
+      "passed": true
+    },
+    {
+      "test": "Ödemesiz aidat silinebilir",
+      "passed": true
+    },
+    {
+      "test": "AJAX gerçek partial döner ve yalnız atanmış daire görünür",
+      "passed": true
+    },
+    {
+      "test": "Sakin başka dairenin detayına id değiştirerek erişemez",
+      "passed": true
+    },
+    {
+      "test": "Sakin ödeme ekranına erişemez",
+      "passed": true
+    },
+    {
+      "test": "Sakin forged payment POST ile ödeme ekleyemez",
+      "passed": true
+    },
+    {
+      "test": "Geçersiz AJAX dönemi HTTP400",
+      "passed": true
+    },
+    {
+      "test": "Kısmi ödeme boş notla kaydedilir",
+      "passed": true
+    },
+    {
+      "test": "Bakiye DB'den 100,00 hesaplanır",
+      "passed": true
+    },
+    {
+      "test": "Aynı RequestId ikinci ödeme yaratmaz",
+      "passed": true
+    },
+    {
+      "test": "Fazla ödeme reddedilir",
+      "passed": true
+    },
+    {
+      "test": "Gelecek tarihli ödeme reddedilir",
+      "passed": true
+    },
+    {
+      "test": "Ödeme olan aidat edit GET engellenir",
+      "passed": true
+    },
+    {
+      "test": "Ödeme olan aidat edit POST engellenir",
+      "passed": true
+    },
+    {
+      "test": "Ödeme geçmişi olan aidat silinmez",
+      "passed": true
+    },
+    {
+      "test": "Kısmi ödeme AJAX filtresinde görünür",
+      "passed": true
+    },
+    {
+      "test": "Borcu olanlar filtresi kısmi ödemeyi kapsar",
+      "passed": true
+    },
+    {
+      "test": "Eşzamanlı fazla ödeme korunur; bir istek kabul bir istek ret",
+      "passed": true
+    },
+    {
+      "test": "Tam ödeme kaydedilir",
+      "passed": true
+    },
+    {
+      "test": "Ödendi filtresi tam ödemeyi gösterir",
+      "passed": true
+    },
+    {
+      "test": "Duyuru oluşturma",
+      "passed": true
+    },
+    {
+      "test": "Duyuru metni HTML olarak çalıştırılmaz, encode edilir",
+      "passed": true
+    },
+    {
+      "test": "Duyuru güncelleme",
+      "passed": true
+    },
+    {
+      "test": "Duyuru silme",
+      "passed": true
+    },
+    {
+      "test": "Sakini/geçmişi olan daire silinmez",
+      "passed": true
+    },
+    {
+      "test": "Logout GET çalışmaz",
+      "passed": true
+    },
+    {
+      "test": "Logout POST sonrası korunan sayfa login'e yönlenir",
+      "passed": true
+    }
+  ],
+  "passed": 55,
+  "total": 55
+}

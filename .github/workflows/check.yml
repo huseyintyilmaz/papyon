@@ -1,0 +1,42 @@
+name: Kurulum ve uygulama kontrolü
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  local-install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Uygulamayı ve boş PostgreSQL veritabanını kur
+        run: docker compose up --build -d
+      - name: Uygulamanın açılmasını bekle
+        run: |
+          for attempt in $(seq 1 45); do
+            if curl --fail --silent http://localhost:5080/Account/Login > /dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose logs
+          exit 1
+      - name: İşlev ve ödeme kontrolleri
+        env:
+          PAPYON_TEST_DOCKER: "1"
+        run: |
+          python3 tests/smoke_http.py
+          python3 tests/smoke_checkout.py
+      - name: Veritabanı kalıcılığını kontrol et
+        run: bash tests/verify_compose_persistence.sh
+      - name: Sorun çıktıları
+        if: failure()
+        run: docker compose logs --no-color
+      - name: Test ortamını kapat
+        if: always()
+        run: docker compose down

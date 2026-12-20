@@ -1,0 +1,9 @@
+{
+  "command": "postman request http://localhost:5080/Account/Login --no-report-events --script-post-request @tests/login-page.postman.js",
+  "target": "http://localhost:5080/Account/Login",
+  "exit_code": 0,
+  "assertions_passed": 3,
+  "assertions_failed": 0,
+  "checks": ["HTTP200", "text/html", "CSRF form field"],
+  "scope": "Yerel gerçek uygulama; cookie/token/yanıt gövdesi kanıt dosyasına kaydedilmedi."
+}

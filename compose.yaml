@@ -1,0 +1,48 @@
+name: papyon
+
+x-application: &application
+  image: papyon-local
+  build: .
+  environment:
+    ASPNETCORE_ENVIRONMENT: Production
+    ConnectionStrings__Papyon: Host=db;Port=5432;Database=papyon;Username=papyon_owner;Password=${PAPYON_DB_PASSWORD:-PapyonLocalDb2026}
+
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: papyon
+      POSTGRES_USER: papyon_owner
+      POSTGRES_PASSWORD: ${PAPYON_DB_PASSWORD:-PapyonLocalDb2026}
+    volumes:
+      - papyon-db:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U papyon_owner -d papyon"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  init:
+    <<: *application
+    command: ["--seed-demo"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  web:
+    <<: *application
+    ports:
+      - "127.0.0.1:${PAPYON_HTTP_PORT:-5080}:8080"
+    volumes:
+      - papyon-keys:/home/app/.aspnet/DataProtection-Keys
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+volumes:
+  papyon-db:
+  papyon-keys:

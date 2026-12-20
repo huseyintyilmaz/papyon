@@ -1,0 +1,41 @@
+@model PaymentForm
+@{ ViewData["Title"] = "Ödeme kaydet"; ChargeRow charge = ViewBag.Charge; }
+<div class="card form-card p-4">
+    <span class="eyebrow">TAHSİLAT KAYDI</span>
+    <h1 class="h3">Ödeme kaydet</h1>
+    <p>Daire @charge.ApartmentNumber · @charge.Period.ToString("MMMM yyyy")</p>
+    <div class="alert alert-info">
+        Kalan borç:
+        <strong>@charge.Balance.ToString("C2")</strong>
+    </div>
+    <form method="post" asp-action="Pay">
+        <input asp-for="ChargeId" type="hidden" />
+        <input asp-for="RequestId" type="hidden" />
+        <div asp-validation-summary="All" class="text-danger" role="alert">
+        </div>
+        <div class="mb-3">
+            <label asp-for="Amount" class="form-label">
+            </label>
+            <input asp-for="Amount" asp-format="{0:0.00}" type="text" inputmode="decimal" class="form-control" required aria-describedby="pay-help" />
+            <span asp-validation-for="Amount" class="field-validation-error">
+            </span>
+            <div class="form-text" id="pay-help">Örnek: 500,50. Kısmi ödeme yapabilirsiniz.</div>
+        </div>
+        <div class="mb-3">
+            <label asp-for="PaidOn" class="form-label">
+            </label>
+            <input asp-for="PaidOn" class="form-control" max="@DateTime.Today.ToString("yyyy-MM-dd")" required data-calendar="date" placeholder="Gün.Ay.Yıl" />
+            <span asp-validation-for="PaidOn" class="field-validation-error">
+            </span>
+        </div>
+        <div class="mb-4">
+            <label asp-for="Note" class="form-label">
+            </label>
+            <input asp-for="Note" class="form-control" maxlength="250" placeholder="Örn. banka havalesi" />
+            <span asp-validation-for="Note" class="field-validation-error">
+            </span>
+        </div>
+        <button class="btn btn-primary" data-once>Ödemeyi kaydet</button>
+        <a asp-action="Details" asp-route-id="@Model.ChargeId" class="btn btn-link">Vazgeç</a>
+    </form>
+</div>

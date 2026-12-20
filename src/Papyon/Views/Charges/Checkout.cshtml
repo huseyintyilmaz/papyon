@@ -1,0 +1,84 @@
+@model CheckoutForm
+@{
+    ViewData["Title"] = "Ödeme yap";
+    ChargeRow charge = ViewBag.Charge;
+}
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">AİDAT ÖDEMESİ</span>
+        <h1>Ödeme yap</h1>
+        <p class="text-muted">Daire @charge.ApartmentNumber · @charge.Period.ToString("MMMM yyyy")</p>
+    </div>
+    <a asp-action="Details" asp-route-id="@charge.Id" class="btn btn-outline-secondary">Aidata dön</a>
+</div>
+<form method="post" asp-action="Checkout" id="checkout-form" autocomplete="off"
+      data-balance="@charge.Balance.ToString(System.Globalization.CultureInfo.InvariantCulture)">
+    <input asp-for="ChargeId" type="hidden" />
+    <input asp-for="RequestId" type="hidden" />
+    <div asp-validation-summary="All" class="alert alert-danger checkout-errors" role="alert"></div>
+    <div class="row g-4 checkout-grid">
+        <div class="col-lg-7">
+            <section class="card p-4 checkout-card">
+                <h2>Kart bilgileri</h2>
+                <div class="payment-card-preview" aria-hidden="true">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <strong>papyon</strong><span>Kartla ödeme</span>
+                    </div>
+                    <div class="payment-card-chip"></div>
+                    <div class="payment-card-number" id="card-number-preview">•••• •••• •••• ••••</div>
+                    <div class="d-flex justify-content-between gap-3">
+                        <span id="card-name-preview">AD SOYAD</span><span id="card-expiry-preview">AA/YY</span>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="CardHolder" class="form-label">Kart üzerindeki ad soyad</label>
+                    <input id="CardHolder" type="text" class="form-control" required minlength="2" maxlength="100"
+                           placeholder="Ad soyad" autocomplete="off" />
+                </div>
+                <div class="mb-3">
+                    <label for="CardNumber" class="form-label">Kart numarası</label>
+                    <input id="CardNumber" type="text" class="form-control" required inputmode="numeric" maxlength="19"
+                           pattern="[0-9]{4} [0-9]{4} [0-9]{4} [0-9]{4}" placeholder="0000 0000 0000 0000"
+                           data-validation-message="Kart numarası 16 rakamdan oluşmalı." autocomplete="off" />
+                </div>
+                <div class="row g-3">
+                    <div class="col-7">
+                        <label for="CardExpiry" class="form-label">Son kullanma (AA/YY)</label>
+                        <input id="CardExpiry" type="text" class="form-control" required inputmode="numeric" maxlength="5"
+                               pattern="(0[1-9]|1[0-2])/[0-9]{2}" placeholder="AA/YY"
+                               data-validation-message="Son kullanma tarihini AA/YY biçiminde girin." autocomplete="off" />
+                    </div>
+                    <div class="col-5">
+                        <label for="CardCvv" class="form-label">Güvenlik kodu</label>
+                        <input id="CardCvv" type="password" class="form-control" required inputmode="numeric" minlength="3" maxlength="4"
+                               pattern="[0-9]{3,4}" placeholder="•••"
+                               data-validation-message="Güvenlik kodu 3 veya 4 rakamdan oluşmalı." autocomplete="off" />
+                    </div>
+                </div>
+            </section>
+        </div>
+        <div class="col-lg-5">
+            <section class="card p-4 checkout-summary">
+                <h2>Ödeme özeti</h2>
+                <dl class="payment-summary-list">
+                    <div><dt>Aidat tutarı</dt><dd>@charge.Amount.ToString("C2")</dd></div>
+                    <div><dt>Önceden ödenen</dt><dd>@charge.Paid.ToString("C2")</dd></div>
+                    <div class="payment-balance"><dt>Kalan borç</dt><dd>@charge.Balance.ToString("C2")</dd></div>
+                </dl>
+                <div class="mb-3">
+                    <label asp-for="Amount" class="form-label"></label>
+                    <input asp-for="Amount" asp-format="{0:0.00}" type="text" inputmode="decimal" class="form-control"
+                           required aria-describedby="checkout-amount-help" />
+                    <span asp-validation-for="Amount" class="field-validation-error"></span>
+                    <div class="form-text" id="checkout-amount-help">Kısmi ödeme yapabilirsiniz. Örnek: 500,50.</div>
+                </div>
+                <div class="payment-after">
+                    <span>Ödeme sonrası kalan</span>
+                    <strong id="checkout-remaining" aria-live="polite">@((charge.Balance - Model.Amount).ToString("C2"))</strong>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 mt-4" id="checkout-submit" disabled="@(charge.Balance <= 0)">Ödemeyi tamamla</button>
+                <a asp-action="Details" asp-route-id="@charge.Id" class="btn btn-link w-100 mt-2">Vazgeç</a>
+            </section>
+        </div>
+    </div>
+</form>

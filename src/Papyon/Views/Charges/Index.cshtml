@@ -1,0 +1,40 @@
+@model ChargesPage
+@{ ViewData["Title"] = "Aidatlar"; }
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">AİDAT VE ÖDEMELER</span>
+        <h1>Aidatlar</h1>
+        <p class="text-muted">@(User.IsInRole("Manager") ? "Apartman aidatlarını ve ödemelerini takip edin." : "Dairenizin aidat ve ödeme durumunu takip edin.")</p>
+    </div>
+    @if (User.IsInRole("Manager")) {
+    <a asp-action="Edit" class="btn btn-primary">Aidat tanımla</a>
+    }
+</div>
+@if (!Model.HasApartment) {
+<div class="alert alert-info">Yöneticiniz daire atamanızı yaptığında aidatlarınız burada görünecek.</div>
+}
+<div class="card p-3 mb-3">
+    <form id="charge-filter" method="get" asp-action="Index" class="row g-3 align-items-end">
+        <div class="col-sm-4">
+            <label for="period" class="form-label">Dönem</label>
+            <input id="period" name="period" type="month" value="@Model.Period" class="form-control" data-calendar="month" placeholder="Dönem seçin" />
+        </div>
+        <div class="col-sm-4">
+            <label for="status" class="form-label">Ödeme durumu</label>
+            <select id="status" name="status" class="form-select">
+                <option value="">Tümü</option>
+                <option value="pending" selected="@(Model.Status == "pending")">Borcu olanlar</option>
+                <option value="partial" selected="@(Model.Status == "partial")">Kısmi ödendi</option>
+                <option value="paid" selected="@(Model.Status == "paid")">Ödendi</option>
+            </select>
+        </div>
+        <div class="col-sm-4 d-flex gap-2">
+            <button class="btn btn-primary" id="filter-submit">Filtrele</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Temizle</a>
+        </div>
+    </form>
+</div>
+<p id="filter-feedback" class="small text-muted" role="status" aria-live="polite">@Model.Rows.Count kayıt listeleniyor.</p>
+<div id="charge-results" class="card table-responsive" aria-busy="false">
+    <partial name="_Rows" model="Model.Rows" />
+</div>

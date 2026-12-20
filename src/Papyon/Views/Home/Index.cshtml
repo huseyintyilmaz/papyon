@@ -1,0 +1,151 @@
+@model DashboardPage
+@{
+ViewData["Title"] = "Genel bakış";
+var manager = User.IsInRole("Manager");
+var ratio = Model.Total > 0 ? (int)Math.Round(Model.Paid / Model.Total * 100) : 0;
+}
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">APARTMANINIZ BİR BAKIŞTA</span>
+        <h1>
+            Genel bakış
+            <span class="title-dot">.</span>
+        </h1>
+        <p class="text-muted">Merhaba @User.Identity?.Name, @(manager ? "apartmanınızın güncel durumunu buradan takip edin." : "dairenizin aidat ve ödemeleri burada.")</p>
+    </div>
+    @if (manager) {
+    <a asp-controller="Charges" asp-action="Edit" class="btn btn-primary">Aidat tanımla</a>
+    } else {
+    <a asp-controller="Charges" asp-action="Index" class="btn btn-primary">Aidatları görüntüle</a>
+    }
+</div>
+@if (!Model.HasApartment) {
+<div class="alert alert-info" role="status">Hesabınız henüz bir daireye atanmadı. Apartman yöneticinizle iletişime geçin. Duyuruları şimdiden okuyabilirsiniz.</div>
+}
+<div class="row g-3 mb-4">
+    <div class="@(manager ? "col-md-6 col-xl-3" : "col-md-4")">
+        <section class="card stat-card h-100">
+            <div class="stat-heading">
+                <span>Toplam tahakkuk</span>
+                <span class="metric-symbol lavender" aria-hidden="true">₺</span>
+            </div>
+            <strong class="stat-value">@Model.Total.ToString("C2")</strong>
+            <small>Tüm dönemlerin aidat toplamı</small>
+        </section>
+    </div>
+    <div class="@(manager ? "col-md-6 col-xl-3" : "col-md-4")">
+        <section class="card stat-card h-100">
+            <div class="stat-heading">
+                <span>Tahsil edilen</span>
+                <span class="metric-symbol mint" aria-hidden="true">✓</span>
+            </div>
+            <strong class="stat-value">@Model.Paid.ToString("C2")</strong>
+            <small>
+                <span class="text-success">%@ratio</span>
+                tahsilat tamamlandı
+            </small>
+            <div class="progress" role="progressbar" aria-label="Tahsilat oranı" aria-valuenow="@ratio" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" style="width:@(ratio)%">
+                </div>
+            </div>
+        </section>
+    </div>
+    <div class="@(manager ? "col-md-6 col-xl-3" : "col-md-4")">
+        <section class="card stat-card h-100">
+            <div class="stat-heading">
+                <span>Kalan bakiye</span>
+                <span class="metric-symbol amber" aria-hidden="true">◷</span>
+            </div>
+            <strong class="stat-value">@((Model.Total - Model.Paid).ToString("C2"))</strong>
+            <small>Tahsil edilmesi beklenen tutar</small>
+        </section>
+    </div>
+    @if (manager) {
+    <div class="col-md-6 col-xl-3">
+        <section class="card stat-card h-100">
+            <div class="stat-heading">
+                <span>Apartmanımız</span>
+                <span class="metric-symbol neutral" aria-hidden="true">▥</span>
+            </div>
+            <strong class="stat-value">
+                @Model.ApartmentCount
+                <span>daire</span>
+            </strong>
+            <small>@Model.ResidentCount kayıtlı sakin hesabı</small>
+        </section>
+    </div>
+    }
+</div>
+<div class="row g-4 dashboard-content">
+    <div class="col-lg-7">
+        <section class="card h-100">
+            <div class="panel-heading">
+                <div>
+                    <h2>Günlük işlerinizi kolaylaştırın</h2>
+                    <p>İhtiyacınız olan işlemlere hızlıca ulaşın.</p>
+                </div>
+            </div>
+            <div class="quick-links">
+                <a asp-controller="Charges" asp-action="Index">
+                    <span class="quick-link-icon lavender" aria-hidden="true">₺</span>
+                    <div>
+                        <strong>Aidat ve ödemeler</strong>
+                        <span>@(manager ? "Tahakkukları inceleyin ve ödeme kaydı ekleyin." : "Aidatlarınızı inceleyin ve ödemenizi yapın.")</span>
+                    </div>
+                </a>
+                @if (manager) {
+                <a asp-controller="Apartments" asp-action="Index">
+                    <span class="quick-link-icon neutral" aria-hidden="true">▥</span>
+                    <div>
+                        <strong>Daire bilgileri</strong>
+                        <span>@Model.ApartmentCount dairenin bilgilerini yönetin.</span>
+                    </div>
+                </a>
+                <a asp-controller="Residents" asp-action="Index">
+                    <span class="quick-link-icon mint" aria-hidden="true">♧</span>
+                    <div>
+                        <strong>Sakin ve daire eşleştirme</strong>
+                        <span>@Model.ResidentCount sakin hesabının daire atamasını düzenleyin.</span>
+                    </div>
+                </a>
+                }
+                else {
+                <a asp-controller="Announcements" asp-action="Index">
+                    <span class="quick-link-icon mint" aria-hidden="true">▤</span>
+                    <div>
+                        <strong>Apartmandan haberler</strong>
+                        <span>Yönetimin yayınladığı duyuruları okuyun.</span>
+                    </div>
+                </a>
+                }
+            </div>
+            <div class="panel-footer">Her ödeme kalan bakiyeye yansır.</div>
+        </section>
+    </div>
+    <div class="col-lg-5">
+        <section class="card h-100">
+            <div class="panel-heading">
+                <div>
+                    <h2>Duyuru panosu</h2>
+                    <p>Apartmanınızdan güncel haberler</p>
+                </div>
+                <span class="metric-symbol lavender" aria-hidden="true">▤</span>
+            </div>
+            @foreach (var item in Model.Announcements) {
+            <article class="dashboard-announcement">
+                <small>YÖNETİM · @item.PublishedAt.ToLocalTime().ToString("d MMMM yyyy")</small>
+                <h3>@item.Title</h3>
+                <p class="announcement-body">@item.Body</p>
+            </article>
+            }
+            @if (Model.Announcements.Count == 0) {
+            <div class="empty-state">
+                <h3>Henüz duyuru yok</h3>
+                <p>Yeni duyurular burada görünecek.</p>
+            </div>
+            }
+            <a asp-controller="Announcements" asp-action="Index" class="panel-link">Tüm duyurular</a>
+        </section>
+    </div>
+</div>
+<p class="quiet-note">Düzenli kayıt, huzurlu bir apartman.</p>
