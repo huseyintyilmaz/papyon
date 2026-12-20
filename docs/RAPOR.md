@@ -206,6 +206,8 @@ Mobil görünümde menü, tablolar ve form alanları da incelenmiştir. Gerekli 
 
 Kaynak kod GitHub'daki `huseyintyilmaz/papyon` deposundan alınır. Docker ve Compose kurulu bilgisayarda proje klasöründe `docker compose up --build -d` komutu çalıştırılır. PostgreSQL başlatılır, SQL dosyasından tablolar oluşturulur ve örnek kayıtlar eklenir. Ardından uygulama `http://localhost:5080` adresinden açılır.
 
+Ayrıntılı kurulum adımları, çalıştırma komutları ve örnek kullanıcı hesapları GitHub deposundaki [README.md](https://github.com/huseyintyilmaz/papyon/blob/main/README.md) dosyasında açıklanmıştır.
+
 Veritabanı bağlantısı `ConnectionStrings__Papyon` ayarından okunur. Docker kurulumunda veritabanı servisi `db`, veritabanı adı `papyon` olur. Kayıtlar kalıcı Docker volume'ünde saklanır. Durdurmak için `docker compose down` kullanılır; bu komut veritabanı kayıtlarını silmez.
 
 .NET 10 SDK ve PostgreSQL 15 doğrudan kuruluysa `bash scripts/setup.sh` ve `bash scripts/start.sh` komutlarıyla da çalıştırılabilir.

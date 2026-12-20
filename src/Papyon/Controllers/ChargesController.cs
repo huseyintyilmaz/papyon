@@ -12,6 +12,13 @@ namespace Papyon.Controllers;
 
 public class ChargesController(PapyonDbContext db) : PapyonController(db)
 {
+    // Npgsql, eşzamanlı işlem hatasını başka bir exception içine sarabilir.
+    private static bool IsDatabaseWriteError(Exception error)
+    {
+        return error is DbUpdateException || error is PostgresException { SqlState: "40001" }
+            || (error.InnerException != null && IsDatabaseWriteError(error.InnerException));
+    }
+
     private IQueryable<ChargeRow> Rows(IQueryable<Charge> query)
     {
         return query.AsNoTracking()
@@ -155,7 +162,7 @@ public class ChargesController(PapyonDbContext db) : PapyonController(db)
             await Db.SaveChangesAsync();
             await tx.CommitAsync();
         }
-        catch (Exception ex) when (ex is DbUpdateException || ex is PostgresException { SqlState: "40001" })
+        catch (Exception ex) when (IsDatabaseWriteError(ex))
         {
             // PostgreSQL hatası transaction'ı aborted yapar; seçim sorgusundan önce geri alırız.
             await tx.RollbackAsync();
@@ -282,7 +289,7 @@ public class ChargesController(PapyonDbContext db) : PapyonController(db)
             await Db.SaveChangesAsync();
             await tx.CommitAsync();
         }
-        catch (Exception ex) when (ex is DbUpdateException || ex is PostgresException { SqlState: "40001" })
+        catch (Exception ex) when (IsDatabaseWriteError(ex))
         {
             await tx.RollbackAsync();
             Db.ChangeTracker.Clear();
@@ -367,7 +374,7 @@ public class ChargesController(PapyonDbContext db) : PapyonController(db)
             await Db.SaveChangesAsync();
             await tx.CommitAsync();
         }
-        catch (Exception ex) when (ex is DbUpdateException || ex is PostgresException { SqlState: "40001" })
+        catch (Exception ex) when (IsDatabaseWriteError(ex))
         {
             await tx.RollbackAsync();
             ModelState.AddModelError("", "Ödeme aynı anda güncellendi veya zaten kaydedildi. Aidat detayını kontrol edip tekrar deneyin.");
